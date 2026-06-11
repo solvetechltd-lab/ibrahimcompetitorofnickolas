@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram X-Ray · @ebrahim (Ebrahim Turner)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0d12; --panel:#141821; --panel2:#1b2130; --line:#262d3b;
+    --ink:#e8ecf3; --mut:#9aa4b6; --acc:#4ca589; --acc2:#76d0b4; --warn:#f0b34e; --blue:#5aa9ff; --red:#e9685f; --pink:#d96cc4;
+    --mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;
+    background-image:radial-gradient(900px 500px at 82% -5%,rgba(217,108,196,.16),transparent),radial-gradient(700px 400px at -5% 8%,rgba(76,165,137,.12),transparent);}
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 26px 80px}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);
+    border:1px solid var(--line);background:rgba(76,165,137,.08);display:inline-block;padding:5px 11px;border-radius:20px}
+  h1{font-size:42px;line-height:1.08;margin:16px 0 6px;font-weight:800;letter-spacing:-.02em}
+  h1 .g{background:linear-gradient(90deg,var(--pink),var(--warn));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:24px;margin:46px 0 4px;font-weight:750;letter-spacing:-.01em}
+  h3{font-size:16px;margin:0 0 8px;font-weight:700}
+  .sub{color:var(--mut);font-size:15px;max-width:760px}
+  .lead{color:var(--mut);font-size:13px;margin:2px 0 18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-top:16px}
+  .card.bar{border-left:3px solid var(--pink)}
+  .grid{display:grid;gap:14px}
+  .k4{grid-template-columns:repeat(4,1fr)}.k3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.k4,.k3{grid-template-columns:1fr 1fr}}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .kpi .n{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .kpi .n.acc{color:var(--acc2)}.kpi .n.pink{color:var(--pink)}
+  .kpi .l{font-size:12px;color:var(--mut);margin-top:2px}
+  .chartbox{position:relative;height:340px}.chartbox.sm{height:300px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}
+  .pill{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:20px;border:1px solid var(--line)}
+  .t-gate{color:var(--pink);background:rgba(217,108,196,.10)}
+  .t-life{color:var(--warn);background:rgba(240,179,78,.10)}
+  .t-demo{color:var(--acc2);background:rgba(118,208,180,.10)}
+  .t-pers{color:var(--blue);background:rgba(90,169,255,.10)}
+  .t-evt{color:#d7a6f5;background:rgba(180,120,240,.10)}
+  ul{margin:8px 0 0;padding-left:18px}li{margin:5px 0}
+  .step{display:flex;gap:16px;margin:14px 0;align-items:flex-start}
+  .step .num{flex:0 0 34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--warn));color:#1a0a16;
+    font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .step .body{flex:1}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+  .win{border-left:3px solid var(--acc2);background:linear-gradient(90deg,rgba(118,208,180,.07),transparent)}
+  .call{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:12px;padding:14px 18px;margin-top:14px;font-size:14px}
+  .call.pink{border-left-color:var(--pink)}
+  .mono{font-family:var(--mono)}
+  .quote{font-family:var(--mono);font-size:13px;color:var(--acc2);background:#0e1620;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:13px}
+  .node{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:600}
+  .node.hot{border-color:var(--pink);color:var(--pink)}
+  .arr{color:var(--mut)}
+  .src{font-size:12px;color:var(--mut)}a{color:var(--acc2)}
+  .foot{margin-top:50px;border-top:1px solid var(--line);padding-top:18px;font-size:12px;color:var(--mut)}
+  .btn{display:inline-block;margin-top:18px;background:linear-gradient(135deg,var(--pink),var(--warn));color:#1a0a16;font-weight:700;
+    border:none;border-radius:10px;padding:11px 18px;cursor:pointer;font-size:14px}
+  @media print{.btn{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="eyebrow">Instagram X-Ray · Content Intelligence</span>
+  <h1>How <span class="g">@ebrahim</span> turns posts<br>into a lead machine</h1>
+  <p class="sub"><b>Ebrahim Turner — "Billionaire Hypnotist"</b> · 288K followers · 69 posts · verified. Read live from Instagram, June 2026. His content isn't built for likes — it's built to harvest <b>comments as leads</b>. Below: every content type he runs, the exact funnel mechanic, the numbers that prove it, and a step-by-step you can replicate (and sell).</p>
+
+  <div class="grid k4" style="margin-top:24px">
+    <div class="kpi"><div class="n">288K</div><div class="l">Followers</div></div>
+    <div class="kpi"><div class="n pink">2,056</div><div class="l">Comments on his top funnel post</div></div>
+    <div class="kpi"><div class="n acc">166%</div><div class="l">Comment-to-like ratio (vs ~3% normal)</div></div>
+    <div class="kpi"><div class="n">1 niche</div><div class="l">"Billionaire Hypnotist" — owns it</div></div>
+  </div>
+
+  <!-- THE ENGINE -->
+  <h2>1 · The one thing that makes it work</h2>
+  <div class="card call pink" style="font-size:14.5px">
+    <b>His success isn't the hypnosis angle — it's a comment-to-DM lead funnel.</b> His best posts literally say <i>"Comment 'Billion' below and I'll send you…"</i>. Every comment triggers an <b>automated DM</b> that drops a link into the person's inbox. That does two things at once: (1) the comment flood tells Instagram's algorithm the post is hot, so it pushes reach; (2) each comment becomes a <b>captured lead</b> funneled toward his offer. One post = 2,056 leads.
+  </div>
+  <div class="card">
+    <h3>His actual funnel</h3>
+    <div class="flow">
+      <span class="node">Curiosity-hook post</span><span class="arr">→</span>
+      <span class="node hot">"Comment a keyword"</span><span class="arr">→</span>
+      <span class="node hot">Auto-DM with link</span><span class="arr">→</span>
+      <span class="node">YouTube 5-video series</span><span class="arr">→</span>
+      <span class="node">DM "Start" / Mastermind</span><span class="arr">→</span>
+      <span class="node">High-ticket offer</span>
+    </div>
+    <p class="lead" style="margin-top:12px">Bio CTA: <span class="mono">"DM 'Start' to see how I work"</span> · Link in bio: <span class="mono">urlgeni.us/youtube/channel/5videosseries</span> · Highlights act as proof rails: START HERE · Results · Events · Mastermind · Results.</p>
+  </div>
+
+  <!-- CHART 1 -->
+  <h2>2 · The numbers that give it away</h2>
+  <p class="lead">A normal Instagram post gets 1–5 comments per 100 likes. His comment-gated posts get <b>more comments than likes</b>. That only happens when comments are incentivised.</p>
+  <div class="card bar"><div class="chartbox"><canvas id="c1"></canvas></div></div>
+  <div class="two">
+    <div class="card"><div class="chartbox sm"><canvas id="c2"></canvas></div></div>
+    <div class="card">
+      <h3>Read the ratio</h3>
+      <table>
+        <thead><tr><th>Post</th><th>Likes</th><th>Comments</th><th>C:L</th></tr></thead>
+        <tbody>
+          <tr><td>"I Hypnotize Billionaires" <span class="pill t-gate">gated</span></td><td>1,238</td><td><b>2,056</b></td><td style="color:var(--pink)"><b>166%</b></td></tr>
+          <tr><td>"$1.2M in 10 days" <span class="pill t-gate">gated</span></td><td>725</td><td><b>864</b></td><td style="color:var(--pink)"><b>119%</b></td></tr>
+          <tr><td>Proposal <span class="pill t-pers">personal</span></td><td>3,668</td><td>584</td><td>16%</td></tr>
+          <tr><td>Dubai mastermind <span class="pill t-evt">event</span></td><td>633</td><td>70</td><td>11%</td></tr>
+          <tr><td>Mansion + car <span class="pill t-life">lifestyle</span></td><td>1,112</td><td>59</td><td>5%</td></tr>
+          <tr><td>Hypnosis reel <span class="pill t-demo">demo</span></td><td>879</td><td>30</td><td>3%</td></tr>
+        </tbody>
+      </table>
+      <p class="lead" style="margin-top:10px">The two "gated" posts are <b>30–50× the normal comment rate.</b> That gap is the funnel working.</p>
+    </div>
+  </div>
+
+  <!-- CONTENT TYPES -->
+  <h2>3 · Every kind of content he posts</h2>
+  <p class="lead">Six repeatable formats. Each one is really a piece of <b>evidence</b> stacked behind the same offer.</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>Format</th><th>Example</th><th>Job it does</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill t-gate">Comment-gated carousel</span></td><td>"I Hypnotize Billionaires. Here's what I discovered…" → "Comment 'Billion'"</td><td><b>The money post.</b> Generates comments = leads = reach.</td></tr>
+        <tr><td><span class="pill t-life">Lifestyle proof</span></td><td>Mansion, classic Mercedes, helicopter, yacht</td><td>Status proof. "This works — look at my life."</td></tr>
+        <tr><td><span class="pill t-gate">Result / income claim</span></td><td>"$1.2M in 10 days"</td><td>Outcome proof. Big number = scroll-stopper + curiosity.</td></tr>
+        <tr><td><span class="pill t-demo">Demonstration reel</span></td><td>Hypnosis session — "feel exactly that"</td><td>Mechanism proof. Shows the thing actually happening.</td></tr>
+        <tr><td><span class="pill t-evt">Event / mastermind</span></td><td>Group lying in a circle in Dubai</td><td>Community + social proof. "People pay to be here."</td></tr>
+        <tr><td><span class="pill t-pers">Personal moment</span></td><td>Marriage proposal (3,668 likes)</td><td>Humanises him + periodic reach spike from real emotion.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WHY -->
+  <h2>4 · Why it's actually working (7 levers)</h2>
+  <div class="two">
+    <div class="card win">
+      <ol style="padding-left:18px;font-size:13.5px">
+        <li><b>A sharp, weird, ownable identity.</b> "Billionaire Hypnotist" stops the scroll and is instantly memorable.</li>
+        <li><b>Curiosity-gap hooks.</b> "Here's what I discovered…" / "How I hypnotize entrepreneurs to make billions…" — open loops you must resolve.</li>
+        <li><b>Comment-to-DM automation.</b> The engine. Turns reach into a lead list automatically.</li>
+        <li><b>A complete proof stack.</b> Results + lifestyle + demos + events + income — every post is evidence.</li>
+      </ol>
+    </div>
+    <div class="card win">
+      <ol start="5" style="padding-left:18px;font-size:13.5px">
+        <li><b>One offer, one funnel.</b> Everything points to "DM Start → 5-video series → mastermind." No confusion.</li>
+        <li><b>Premium, consistent visuals.</b> Dark cinematic grade, bold text overlays, cohesive grid = looks expensive = high-ticket trust.</li>
+        <li><b>Emotional spikes.</b> The proposal post (3.6K likes) periodically humanises him and buys algorithmic goodwill between sales posts.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="call"><b>The honest caveat:</b> his income/lifestyle claims ("$1.2M in 10 days," "billionaire" clients) are unverified marketing. Borrow the <em>mechanics</em> — the funnel, hooks, and proof stacking — not the hype. Your version should make claims you can actually back up.</div>
+
+  <!-- REPLICATE -->
+  <h2>5 · How to replicate it — and why it's your lane</h2>
+  <div class="call pink"><b>This is built for you, Masud.</b> The comment-to-DM engine <em>is an automation build</em> — ManyChat, n8n, or GoHighLevel. You can run it for your own brand <b>and package it as a service</b> ("comment-to-lead engines") for the coaches and agencies you already sell to. It's the exact "turn a manual problem into a scalable system" play.</p></div>
+
+  <div class="card">
+    <div class="step"><div class="num">1</div><div class="body"><h3>Claim a sharp, ownable identity</h3>
+      His: "Billionaire Hypnotist." Yours: something equally specific — e.g. <span class="quote" style="display:inline-block">"I build AI employees that run agencies on autopilot."</span> One promise, one weird-enough hook, memorable in 3 seconds.</div></div>
+    <div class="step"><div class="num">2</div><div class="body"><h3>Build the comment-to-DM engine</h3>
+      Wire <b>ManyChat (IG) or n8n/GoHighLevel</b>: trigger on a keyword comment → auto-DM a link → tag the lead in your CRM. This is the single highest-leverage build. Set it up once, every post feeds it.</div></div>
+    <div class="step"><div class="num">3</div><div class="body"><h3>Write curiosity-gap hooks + a keyword CTA</h3>
+      Format: <i>[Bold claim]. Here's what I learned…</i> then <i>"Comment 'AI' and I'll send you the exact workflow."</i> Example: "I automated a 7-figure agency's whole inbound. Comment 'SYSTEM' for the build."</div></div>
+    <div class="step"><div class="num">4</div><div class="body"><h3>Stack your own proof (the honest version)</h3>
+      Rotate 5 evidence types like he does: client results (real screenshots) · demo screen-recordings of automations running · behind-the-scenes builds · case-study carousels · the occasional human/personal post.</div></div>
+    <div class="step"><div class="num">5</div><div class="body"><h3>Design one funnel, point everything at it</h3>
+      IG/LinkedIn post → keyword comment → auto-DM → free lead magnet (a Loom or 5-video series) → discovery call → service. Mirror his bio: a clear "DM '[word]' to start" + one link.</div></div>
+    <div class="step"><div class="num">6</div><div class="body"><h3>Lock a premium, consistent visual system</h3>
+      Pick one grade + one bold-text template (Canva/CapCut). Cohesive grid signals "high-ticket." Inconsistent visuals signal "cheap."</div></div>
+    <div class="step"><div class="num">7</div><div class="body"><h3>Productize it</h3>
+      Sell "Comment-to-Lead Engine" setups to coaches/agencies: ManyChat + n8n + CRM wiring + 10 hook templates. You're already the automation guy — this is a packaged offer with proof you can demo live.</div></div>
+  </div>
+
+  <div class="call"><b>I can build any of these next:</b> (1) draft 10 curiosity-gap + keyword-CTA hooks in your voice, (2) spec the actual n8n/ManyChat → CRM automation flow, (3) write the "Comment-to-Lead Engine" service one-pager, or (4) turn this into a slide deck.</div>
+
+  <button class="btn" onclick="window.print()">⤓ Save as PDF</button>
+
+  <div class="foot">
+    <b>Sources (read live from Instagram, June 2026):</b><br>
+    <span class="src">Profile &amp; posts: <a href="https://www.instagram.com/ebrahim/">instagram.com/ebrahim</a> · 288K followers · 69 posts. Confirmed caption: post <a href="https://www.instagram.com/p/DPOpwqgDLTX/">/p/DPOpwqgDLTX</a> ("Comment 'Billion' below and I'll send you…", posted Sep 30 2025). Engagement = public like/comment counts read at capture and may shift. Income/lifestyle claims are the creator's own unverified marketing. Analysis by Claude for Solvetech Solutions.</span>
+  </div>
+</div>
+
+<script>
+const grid={color:'#262d3b'},tick={color:'#9aa4b6',font:{size:11}};
+const labels=["Proposal","I Hypnotize Billionaires","Mansion + car","Hypnosis reel","$1.2M in 10 days","Dubai mastermind"];
+const likes=[3668,1238,1112,879,725,633];
+const comments=[584,2056,59,30,864,70];
+const gated=[false,true,false,false,true,false];
+new Chart(document.getElementById('c1'),{type:'bar',data:{labels,datasets:[
+ {label:'Likes',data:likes,backgroundColor:'#76d0b4',borderRadius:5},
+ {label:'Comments',data:comments,backgroundColor:gated.map(g=>g?'#d96cc4':'rgba(232,236,243,.28)'),borderRadius:5}
+]},options:{responsive:true,maintainAspectRatio:false,
+ plugins:{legend:{labels:{color:'#9aa4b6'}},title:{display:true,text:'Pink = comment-gated funnel posts (comments outrun likes)',color:'#9aa4b6',font:{size:12}}},
+ scales:{x:{ticks:{...tick,maxRotation:30,minRotation:0},grid:{display:false}},y:{ticks:tick,grid}}}});
+
+new Chart(document.getElementById('c2'),{type:'bar',data:{labels:["I Hypnotize B.","$1.2M","Proposal","Dubai","Mansion","Hypnosis reel"],
+ datasets:[{label:'Comments per 100 likes',data:[166,119,16,11,5,3],
+ backgroundColor:['#d96cc4','#d96cc4','#5aa9ff','#b478f0','#f0b34e','#76d0b4'],borderRadius:5}]},
+ options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},title:{display:true,text:'Comment-to-like ratio (%) — normal is 1–5%',color:'#e8ecf3',font:{size:13}}},
+ scales:{x:{ticks:tick,grid:{display:false}},y:{ticks:tick,grid,title:{display:true,text:'comments per 100 likes',color:'#9aa4b6'}}}}});
+</script>
+</body>
+</html>
